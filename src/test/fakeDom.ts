@@ -12,8 +12,7 @@ import { KIT_ATTRIBUTE_PREFIXES, KIT_ATTRIBUTES, KIT_EVENTS, KIT_TAGS, type KitD
  * attributes and prefixes, `addEventListener` only its events; `textContent` and an attribute value take only
  * strings, `hidden` only a boolean, and an input's `value` exists on an INPUT alone.</p>
  *
- * <p>Where the fake models a behaviour it models the browser's, never a kinder one (`common.generated-code-tests`
- * §3): `textContent` replaces an element's children; `appendChild` of an attached child MOVES it and refuses a
+ * <p>Where the fake models a behaviour it models the browser's, never a kinder one (`common/testing.md` § "Code you GENERATE is executed by the test"): `textContent` replaces an element's children; `appendChild` of an attached child MOVES it and refuses a
  * cycle; `focus()` on a node that is not connected to the body, or sits under a hidden ancestor, does nothing; a
  * click or a key can only be dispatched at a connected, visible node, and bubbles up to the body. Its own contract
  * tests are `src/test/fakeDom.test.ts`; every behaviour test also runs against jsdom (`src/test/domDrivers.ts`).</p>

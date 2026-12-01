@@ -5,7 +5,7 @@ import { KIT_TAGS } from '../components/dom';
 import { allowedAttribute, FakeDocument, parseSelector } from './fakeDom';
 
 /**
- * The strict fake's own contract (`common.generated-code-tests` §3): a fake is code under test, and it may be stricter
+ * The strict fake's own contract (`common/testing.md` § "Code you GENERATE is executed by the test"): a fake is code under test, and it may be stricter
  * than a browser but never more permissive. Each test names the browser behaviour it mirrors or the port rule it
  * enforces.
  */

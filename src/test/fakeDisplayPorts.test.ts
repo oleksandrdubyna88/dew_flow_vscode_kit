@@ -5,7 +5,7 @@ import type { SettingName } from '../display/port';
 import { FakeConfiguration, FakeWebview, settingKey } from './fakeDisplayPorts';
 
 /**
- * The fakes are code under test (`common.generated-code-tests` § 3): a permissive fake turns the host's
+ * The fakes are code under test (`common/testing.md` § "Code you GENERATE is executed by the test"): a permissive fake turns the host's
  * suite green for the wrong reason. Each test here pins one promise the host tests lean on.
  */
 

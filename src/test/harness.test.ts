@@ -6,7 +6,7 @@ import { Node, runPageScript } from './pageHarness';
 
 /**
  * The harness is code under test: a permissive fake turns a suite green for the wrong reason
- * (`common.generated-code-tests` § 3), so its contract is pinned here before any page script leans on it.
+ * (`common/testing.md` § "Code you GENERATE is executed by the test"), so its contract is pinned here before any page script leans on it.
  */
 
 /**

@@ -9,7 +9,7 @@ import { FakeWebview } from './fakeDisplayPorts';
  * post recorded as a clone, dispose listeners counted — plus the two things a help panel does that a
  * bare webview does not: it is given its HTML, and it hands up the messages its page posts.
  *
- * <p><b>Stricter than `vscode`, never more permissive</b> (`common.generated-code-tests` § 3). Setting
+ * <p><b>Stricter than `vscode`, never more permissive</b> (`common/testing.md` § "Code you GENERATE is executed by the test"). Setting
  * the HTML of a disposed panel fails, where the real one throws too; a message delivered while nobody
  * listens FAILS, where the real API would drop it silently — a test that posts into a void is a test
  * that proves nothing. What a page posts is structured-cloned on its way up, as the real channel clones

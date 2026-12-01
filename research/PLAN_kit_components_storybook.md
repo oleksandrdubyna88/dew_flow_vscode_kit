@@ -391,7 +391,7 @@ declares the three jsdom members it uses.
   §4.3's attributes; every element a proxy that throws on any member it does not model (`innerHTML`, `style`,
   `outerHTML`, …); `textContent` takes strings only; events bubble element → ancestors; `focus()` tracked as the
   document's active element; `appendChild` moves an attached child. Its own contract tests,
-  `src/test/fakeDom.test.ts` (`common.generated-code-tests` §3: a fake is code under test, stricter than the real
+  `src/test/fakeDom.test.ts` (`common/testing.md` § "Code you GENERATE is executed by the test": a fake is code under test, stricter than the real
   thing and never more permissive).
 - **Every behaviour test runs twice — on the strict fake and on jsdom** — so a behaviour that only the fake
   allows, or only the fake refuses, is visible as a difference rather than hidden by one of them.

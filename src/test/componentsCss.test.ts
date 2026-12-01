@@ -7,7 +7,7 @@ import { GALLERY } from './gallery';
 
 /**
  * `components.css` against what the components actually render (`research/PLAN_kit_components_storybook.md` §5.2, items
- * 16–17). The motivating defect of `common.generated-code-tests` was a class every colour rule is scoped under,
+ * 16–17). The motivating defect of the rule `common/testing.md` § "Code you GENERATE is executed by the test" was a class every colour rule is scoped under,
  * missing from one rendering — a string check could not see it. So the classes are DERIVED from the DOM every gallery
  * case renders, never listed, and checked both ways: every `kit-*` class rendered has a rule, and every `kit-*` class
  * a rule names is rendered by some case.

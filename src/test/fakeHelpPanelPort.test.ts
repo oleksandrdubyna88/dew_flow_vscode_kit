@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { FakeHelpPanelPort } from './fakeHelpPanelPort';
 
 /**
- * The fake is code under test (`common.generated-code-tests` § 3): each test here pins one promise the
+ * The fake is code under test (`common/testing.md` § "Code you GENERATE is executed by the test"): each test here pins one promise the
  * panel tests lean on, so a green panel suite cannot be green because the fake let something through.
  */
 

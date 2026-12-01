@@ -41,3 +41,15 @@ updates:
         patterns: ["*"]
     commit-message:
       prefix: "ci(deps)"
+
+  # The shared conventions mount: Dependabot follows `branch = release` in .gitmodules and opens a bump PR
+  # each time a person promotes a new `release`. This repository has no branch protection and no auto-merge,
+  # so a person or an agent merges that PR once CI is green. Template: .agents/conventions/tools/templates/.
+  - package-ecosystem: gitsubmodule
+    directory: "/"
+    schedule:
+      interval: daily
+    allow:
+      - dependency-name: ".agents/conventions"
+    commit-message:
+      prefix: "chore(rules)"

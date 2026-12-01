@@ -42,7 +42,7 @@ npm pack --dry-run     # what a publish would contain
   consumer passes its own configuration section, product name and CSS variable prefix, and gets
   exactly the markup it rendered before the extraction. A test pins that against coai's own
   values.
-- **A webview page script is tested by RUNNING it** (the family rule `common.generated-code-tests`):
+- **A webview page script is tested by RUNNING it** (the family rule `common/testing.md` § "Code you GENERATE is executed by the test"):
   substring assertions over page source are not accepted for behaviour.
 - **User-facing text is English**, except help article BODIES and the help page's own chrome, which
   exist in the catalog's languages.

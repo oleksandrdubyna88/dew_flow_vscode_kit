@@ -5,7 +5,7 @@ import type { ConfigurationPort, Disposable, DisplayMessage, SettingName, Webvie
 /**
  * Strict fakes of the display host's two ports (`src/display/port.ts`).
  *
- * <p><b>Stricter than `vscode`, never more permissive</b> (`common.generated-code-tests` § 3). A setting
+ * <p><b>Stricter than `vscode`, never more permissive</b> (`common/testing.md` § "Code you GENERATE is executed by the test"). A setting
  * the test did not declare cannot be read, written or watched — the call fails naming it, where the real
  * API would answer `undefined` and let a host read the wrong key for ever. A message to a disposed webview
  * is counted AND thrown, where the real one only throws: the count is what lets a test assert that a

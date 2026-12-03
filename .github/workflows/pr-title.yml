@@ -12,8 +12,12 @@ name: pr · title
 # — reads `release-please-config.json`, so it was left out until the release pipeline brought that file;
 # it is back since E3.S2 (coai main at 85085850), with the kit's one adaptation in the script itself: this
 # package is the repository ROOT, which coai's `pkg + '/'` prefix test can never match.
+#
+# `pull_request`, not `pull_request_target`: the check only reads the title with a read-only token, so it needs no run in the
+# base repository's context — and GitHub now refuses `pull_request_target` on public repositories unless an Actions policy
+# allows it (the runs ended in `startup_failure` from 2026-12-02, and this required check never appeared).
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, synchronize, reopened]
 
 permissions:
@@ -52,10 +56,12 @@ jobs:
       # step of THIS job, because this job is the title check a ruleset can require; a job of its own would
       # be advisory until something named it.
       #
-      # `pull_request_target` checks out the BASE branch, so the script that runs is main's, never the pull
-      # request's own code; the title reaches it as an environment variable, never pasted into the shell.
+      # Under `pull_request` the default checkout is the pull request's merge commit, so the base commit is
+      # checked out explicitly: the script that runs is main's, never the pull request's own code; the title
+      # reaches it as an environment variable, never pasted into the shell.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
 
       - name: Documentation alone never opens a release

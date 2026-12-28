@@ -31,7 +31,7 @@ jobs:
       - name: LF on every platform
         run: git config --global core.autocrlf false
 
-      # Pinned to commits exactly as ci.yml pins them. No submodules: the shared rules are not needed here.
+      # Pinned to commits exactly as ci.yml pins them.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false

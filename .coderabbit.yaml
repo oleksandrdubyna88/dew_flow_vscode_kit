@@ -3,9 +3,8 @@
 # CodeRabbit for dew_flow_vscode_kit — `@oleksandrdubyna88/vscode-webview-kit`, a TypeScript package with
 # zero runtime dependencies that two VS Code extensions bundle.
 #
-# The repository's own rules are the review standard: `.agents/PROJECT.md` and the shared family rules
-# mounted as a git SUBMODULE at `.agents/conventions`, which may not be checked out for the reviewer — so
-# the ones that matter most are restated per path below. Adapted from ConnectOtherAIs' `.coderabbit.yaml`
+# The repository's own rules are the review standard: `AGENTS.md` and `.agents/PROJECT.md`; the ones that
+# matter most are restated per path below. Adapted from ConnectOtherAIs' `.coderabbit.yaml`
 # (2026-10-02) to this repository's layout: `src/` and `src/test/`, no .NET.
 language: "en-US"
 
@@ -103,8 +102,8 @@ reviews:
         output is checked with `assertNoCr`. A test must not read the wall clock.
     - path: "**/*.md"
       instructions: |
-        todo/ holds plans not yet done; research/ documents the system as it is. A plan carries a status
-        line on line 2-3. A promoted plan records its deviations. Do not flag the narrative commit-message
+        Tasks are GitHub issues: flag a pull request that adds a new plan or todo file. todo/ holds older
+        plans; research/ documents the system as it is. Do not flag the narrative commit-message
         and doc style — it is deliberate. Do flag a doc that contradicts the code in the same PR.
     - path: ".github/workflows/*.yml"
       instructions: |
@@ -144,5 +143,3 @@ knowledge_base:
     filePatterns:
       - "AGENTS.md"
       - ".agents/PROJECT.md"
-      - ".agents/conventions/common/*.md"
-      - ".agents/conventions/typescript/*.md"

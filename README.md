@@ -445,7 +445,8 @@ setup at the end of this section.
    `read:packages` (`gh auth refresh -s read:packages`):
 
    ```bash
-   node .agents/conventions/tools/post-deploy-check.mjs --target <version> --timeout 300000
+   TARGET=<version> node scripts/verify-published.mjs                  # items 1-4
+   TARGET=<version> node scripts/pack-and-consume.mjs --published       # item 5
    ```
 
 The scripts' npm (`scripts/lib/npm.mjs`, `registryEnv`) is pinned: it refuses any registry but

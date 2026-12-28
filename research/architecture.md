@@ -619,15 +619,15 @@ catalogue, and what the suite does not prove.
   devDependencies gained `storybook`, `@storybook/html-vite`, `@storybook/addon-a11y` (10.6.0), `vite` (8.3.1),
   `axe-core` (4.13.0, MPL-2.0, a test tool never bundled) and `jsdom` (30.1.1), each pinned exactly; `dependencies`
   stays absent.
-- **CI:** `.github/workflows/ci.yml` runs the whole chain — conventions check, plan lifecycle, typecheck,
+- **CI:** `.github/workflows/ci.yml` runs the whole chain — typecheck,
   lint, test, build, `npm pack --dry-run` — on `ubuntu-latest` AND `windows-latest`, every action pinned to a
   commit SHA, calls the reusable `pack-and-consume.yml` (E3.S1), and builds the Storybook on ubuntu (K1); `release-please.yml` and `release.yml`
   (E3.S2, above), with `.github/scripts/release-guard.mjs`; `pr-title.yml` with its "documentation alone
   never opens a release" step (`.github/scripts/docs-only-title.mjs` over `.github/scripts/lib/resolved.mjs`,
   both from ConnectOtherAIs); `coderabbit-review.yml` + `.coderabbit.yaml`, `dependabot.yml`. A commit that
   touches only `.github/` never releases.
-- The family rules, mounted at `.agents/conventions` (tracking `release`), and the Claude host adapter
-  (`.claude/settings.json`, `.claude/hooks/`).
+- The instructions (`AGENTS.md`, `.agents/PROJECT.md`) and the Claude host's settings and hooks
+  (`.claude/settings.json`, `.claude/hooks/`). Tasks are GitHub issues.
 
 ## Consumers (cross-repository)
 

@@ -1,12 +1,4 @@
----
-requires: ["README.md","research/architecture.md"]
----
 # Project instructions — dew_flow_vscode_kit
-
-Shared family rules are mounted at `.agents/conventions` (the `dew_flow_conventions` submodule,
-tracking its `release` branch) and apply here exactly as local rules would. Fresh clone:
-`git submodule update --init .agents/conventions` and
-`npm ci --ignore-scripts --prefix .agents/conventions`.
 
 ## What this repository is
 
@@ -42,7 +34,7 @@ npm pack --dry-run     # what a publish would contain
   consumer passes its own configuration section, product name and CSS variable prefix, and gets
   exactly the markup it rendered before the extraction. A test pins that against coai's own
   values.
-- **A webview page script is tested by RUNNING it** (the family rule `common/testing.md` § "Code you GENERATE is executed by the test"):
+- **A webview page script is tested by RUNNING it** (code you generate is executed by the test):
   substring assertions over page source are not accepted for behaviour.
 - **User-facing text is English**, except help article BODIES and the help page's own chrome, which
   exist in the catalog's languages.
